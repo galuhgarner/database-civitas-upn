@@ -4,6 +4,7 @@ Aplikasi native macOS (SwiftUI + SQLite) yang berjalan **100% offline** untuk me
 
 ## Fitur Utama
 
+- **Menu Bar:** Cari dan langsung salin **Nama** atau **NPM** langsung dari menu bar macOS tanpa perlu membuka, menutup, atau berpindah dari jendela aplikasi yang sedang aktif.
 - **Manajemen Data (CRUD & Bulk):** Tambah, lihat, ubah, dan hapus data Mahasiswa maupun Dosen, termasuk **Edit Massal** dan **Hapus Massal**.
 - **Otomatisasi Data UPN:**
   - Generate otomatis email mahasiswa (`<NPM>@student.upnjatim.ac.id`) dan angkatan dari NPM.
@@ -11,7 +12,6 @@ Aplikasi native macOS (SwiftUI + SQLite) yang berjalan **100% offline** untuk me
   - Mendukung multi-email, catatan pribadi, serta **Kolom Tambahan** yang fleksibel.
 - **Pencarian, Filter, & Pengurutan:** Cari cepat berdasarkan nama, NPM/NIP, prodi, alamat, atau tag; filter berdasarkan peran, prodi, dan angkatan.
 - **Salin Cepat (1-Klik):** Klik langsung nilai atribut (NPM/NIP, email, WhatsApp, dll.) untuk menyalinnya ke clipboard, plus salin ringkasan lengkap.
-- **Akses Cepat di Menu Bar:** Dilengkapi `MenuBarExtra` untuk akses cepat tanpa harus membuka jendela utama.
 - **Import, Export, & Backup:**
   - Import dari file `.csv` atau `.xlsx` dengan pemetaan kolom.
   - Import dari teks tempel (*Paste Text* dari Excel/CSV).
