@@ -113,7 +113,7 @@ public struct MenuBarView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button("Buka Jendela Utama") {
+                Button("Buka") {
                     focusOrOpenMainWindow()
                 }
                 .buttonStyle(.borderedProminent)
