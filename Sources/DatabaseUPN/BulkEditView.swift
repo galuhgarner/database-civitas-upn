@@ -3,6 +3,9 @@ import SwiftUI
 final class BulkEditModel: ObservableObject {
     @Published var selectedIDs: Set<Int64> = []
 
+    @Published var applyJenisKelamin = false
+    @Published var jenisKelaminValue: JenisKelamin? = nil
+
     @Published var applyProdi = false
     @Published var prodiValue = ""
 
@@ -77,6 +80,16 @@ public struct BulkEditView: View {
                 }
 
                 Section {
+                    Toggle("Ubah Jenis Kelamin", isOn: $ui.applyJenisKelamin)
+                    if ui.applyJenisKelamin {
+                        Picker("Jenis Kelamin", selection: $ui.jenisKelaminValue) {
+                            Text("Tidak diisi").tag(JenisKelamin?.none)
+                            ForEach(JenisKelamin.allCases) { jk in
+                                Text(jk.rawValue).tag(JenisKelamin?.some(jk))
+                            }
+                        }
+                    }
+
                     Toggle("Ubah Program Studi (Mahasiswa)", isOn: $ui.applyProdi)
                     if ui.applyProdi {
                         TextField("Program Studi", text: $ui.prodiValue, prompt: Text("Contoh: Informatika"))
@@ -158,6 +171,10 @@ public struct BulkEditView: View {
 
         do {
             for var person in targets {
+                if ui.applyJenisKelamin {
+                    person.jenisKelamin = ui.jenisKelaminValue
+                }
+
                 if person.peran == .mahasiswa {
                     if ui.applyProdi { person.prodi = ui.prodiValue.trimmingCharacters(in: .whitespacesAndNewlines) }
                     if ui.applyFakultas { person.fakultas = ui.fakultasValue.trimmingCharacters(in: .whitespacesAndNewlines) }

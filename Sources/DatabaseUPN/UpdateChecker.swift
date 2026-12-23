@@ -31,6 +31,7 @@ public struct GitHubRelease: Decodable {
 @MainActor
 public final class UpdateChecker: ObservableObject {
     @Published public var isChecking = false
+    @Published public var isInstalling = false
     @Published public var showUpdateSheet = false
     @Published public var githubRepo: String {
         didSet {
@@ -112,12 +113,78 @@ public final class UpdateChecker: ObservableObject {
         }
     }
 
-    public func downloadUpdate() {
+    public func installUpdateAndRestart() async {
         guard let release = availableRelease else { return }
-        let dmgAsset = release.assets.first { $0.name.lowercased().hasSuffix(".dmg") }
-        let targetStr = dmgAsset?.browserDownloadUrl ?? release.htmlUrl
-        if let url = URL(string: targetStr) {
-            NSWorkspace.shared.open(url)
+        guard let dmgAsset = release.assets.first(where: { $0.name.lowercased().hasSuffix(".dmg") }),
+              let dmgURL = URL(string: dmgAsset.browserDownloadUrl) else {
+            if let url = URL(string: release.htmlUrl) {
+                NSWorkspace.shared.open(url)
+            }
+            return
+        }
+
+        isInstalling = true
+        statusMessage = "Mengunduh pembaruan..."
+
+        let uuid = UUID().uuidString
+        let tempDMG = URL(fileURLWithPath: "/tmp/DatabaseUPN_update_\(uuid).dmg")
+        let mountDir = URL(fileURLWithPath: "/tmp/DatabaseUPN_mnt_\(uuid)")
+
+        do {
+            let (downloadedURL, response) = try await URLSession.shared.download(from: dmgURL)
+            if let http = response as? HTTPURLResponse, http.statusCode != 200 {
+                statusMessage = "Gagal mengunduh update (HTTP \(http.statusCode))."
+                isInstalling = false
+                return
+            }
+
+            try? FileManager.default.removeItem(at: tempDMG)
+            try FileManager.default.moveItem(at: downloadedURL, to: tempDMG)
+
+            statusMessage = "Menyiapkan instalasi..."
+            try FileManager.default.createDirectory(at: mountDir, withIntermediateDirectories: true)
+
+            let attach = Process()
+            attach.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+            attach.arguments = ["attach", tempDMG.path, "-nobrowse", "-readonly", "-mountpoint", mountDir.path]
+            try attach.run()
+            attach.waitUntilExit()
+
+            let stagedApp = mountDir.appendingPathComponent("Database Civitas UPN.app")
+            guard attach.terminationStatus == 0,
+                  FileManager.default.fileExists(atPath: stagedApp.path) else {
+                try? FileManager.default.removeItem(at: tempDMG)
+                statusMessage = "Gagal membuka paket pembaruan (.dmg)."
+                isInstalling = false
+                return
+            }
+
+            let bundleURL = Bundle.main.bundleURL
+            let targetAppPath = bundleURL.pathExtension == "app"
+                ? bundleURL.path
+                : "/Applications/Database Civitas UPN.app"
+
+            let pid = ProcessInfo.processInfo.processIdentifier
+            let script = """
+            while kill -0 \(pid) 2>/dev/null; do sleep 0.2; done
+            rm -rf "\(targetAppPath)"
+            ditto "\(stagedApp.path)" "\(targetAppPath)"
+            hdiutil detach "\(mountDir.path)" -quiet >/dev/null 2>&1 || true
+            rm -f "\(tempDMG.path)"
+            rmdir "\(mountDir.path)" 2>/dev/null || true
+            open "\(targetAppPath)"
+            """
+
+            let updater = Process()
+            updater.executableURL = URL(fileURLWithPath: "/bin/zsh")
+            updater.arguments = ["-c", script]
+            try updater.run()
+
+            NSApp.terminate(nil)
+        } catch {
+            try? FileManager.default.removeItem(at: tempDMG)
+            statusMessage = "Gagal memasang pembaruan: \(error.localizedDescription)"
+            isInstalling = false
         }
     }
 
@@ -151,11 +218,11 @@ public struct CheckUpdatesView: View {
                 }
 
                 Section("Status Pembaruan") {
-                    if checker.isChecking {
+                    if checker.isChecking || checker.isInstalling {
                         HStack(spacing: 10) {
                             ProgressView()
                                 .controlSize(.small)
-                            Text("Memeriksa pembaruan...")
+                            Text(checker.statusMessage.isEmpty ? "Memeriksa pembaruan..." : checker.statusMessage)
                                 .foregroundStyle(.secondary)
                         }
                     } else if !checker.statusMessage.isEmpty {
@@ -179,13 +246,15 @@ public struct CheckUpdatesView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Tutup") { dismiss() }
+                        .disabled(checker.isInstalling)
                 }
                 ToolbarItemGroup(placement: .confirmationAction) {
                     if checker.isUpdateAvailable {
-                        Button("Download Update") {
-                            checker.downloadUpdate()
+                        Button("Install Update & Restart") {
+                            Task { await checker.installUpdateAndRestart() }
                         }
                         .buttonStyle(.borderedProminent)
+                        .disabled(checker.isInstalling)
                     } else {
                         Button("Periksa Sekarang") {
                             Task { await checker.checkForUpdates() }
@@ -196,6 +265,6 @@ public struct CheckUpdatesView: View {
                 }
             }
         }
-        .frame(width: 450, height: 320)
+        .frame(width: 460, height: 330)
     }
 }
