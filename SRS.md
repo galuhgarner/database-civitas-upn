@@ -111,7 +111,7 @@ Dokumen ini mendefinisikan kebutuhan fungsional, non-fungsional, struktur data, 
 | 1 | `peran` | Pilihan | Ya | `Mahasiswa` atau `Dosen` |
 | 2 | `npm` / `nip` | Teks | Ya (jika Mahasiswa) | **NPM** wajib angka minimal 11 digit & unik jika Mahasiswa (angka nol di depan terjaga); **NIP** opsional angka untuk Dosen |
 | 3 | `nama` | Teks | Ya | Nama lengkap (placeholder `Wajib`) |
-| 4 | `jenis_kelamin` | Pilihan | Ya | `Laki-laki` / `Perempuan` |
+| 4 | `jenis_kelamin` | Pilihan | Tidak (Opsional) | `Laki-laki` / `Perempuan` / kosong |
 | 5 | `tanggal_lahir` | Tanggal | Tidak (Opsional) | Dipilih via pemilih kalender (*DatePicker*), format `YYYY-MM-DD` |
 | 6 | `prodi` | Teks | Tidak (Opsional) | Khusus Mahasiswa (dropdown dari data sebelumnya + opsi ketik baru) |
 | 7 | `fakultas` | Teks | Tidak (Opsional) | Khusus Mahasiswa (dropdown dari data sebelumnya + opsi ketik baru) |
@@ -153,8 +153,8 @@ Dokumen ini mendefinisikan kebutuhan fungsional, non-fungsional, struktur data, 
    4. Teks tersalin ke clipboard macOS dan siap langsung ditempel (`Cmd+V`) ke Google Docs, Apple Notes, atau WhatsApp.
 2. **Alur 2 — Menambah / Mengedit Data Mahasiswa & Dosen:**
    1. Pengguna membuka form **Tambah/Edit** dari jendela utama (kolom wajib ditandai placeholder `Wajib`, tanpa tanda `*`) dan memilih `peran` (`Mahasiswa` atau `Dosen`).
-   2. Jika **`Mahasiswa`**: pengguna wajib mengisi `npm` dan `nama` serta memilih `jenis_kelamin`; sistem memvalidasi keunikan NPM, otomatis membentuk `email_upn` (`<npm>@student.upnjatim.ac.id`), dan menyediakan dropdown `prodi`/`fakultas` dari data yang sudah ada.
-   3. Jika **`Dosen`**: pengguna wajib mengisi `nama` dan `jenis_kelamin` (`NIP` opsional, `email_upn` diisi manual; tanpa `prodi`, `fakultas`, dan `angkatan`).
+   2. Jika **`Mahasiswa`**: pengguna wajib mengisi `npm` dan `nama`; sistem memvalidasi keunikan NPM, otomatis membentuk `email_upn` (`<npm>@student.upnjatim.ac.id`), dan menyediakan dropdown `prodi`/`fakultas` dari data yang sudah ada.
+   3. Jika **`Dosen`**: pengguna wajib mengisi `nama` (`NIP` opsional, `email_upn` diisi manual; tanpa `prodi`, `fakultas`, dan `angkatan`).
    4. Pengguna dapat mengisi tanggal lahir lewat kalender, nomor WhatsApp (otomatis angka saja & awalan `08`/`8` → `628`), multi-email, multi-alamat, sosial media, tag, 1 catatan pribadi, serta kolom tambahan, lalu menyimpan data ke SQLite lokal.
 3. **Alur 3 — Kolom Tambahan & Edit in Bulk:**
    1. Pengguna menambahkan **Kolom Tambahan** (`Nama Kolom` + `Nilai`) langsung di dalam form Tambah/Edit data tertentu.
@@ -169,7 +169,7 @@ Dokumen ini mendefinisikan kebutuhan fungsional, non-fungsional, struktur data, 
 
 ## 7. Kriteria Penerimaan (*Acceptance Criteria*)
 - [ ] Aplikasi berjalan 100% *offline* di macOS (`arm64` Apple Silicon) sebagai aplikasi desktop dengan jendela utama dan akses cepat di Menu Bar.
-- [ ] Pengguna dapat menambah, melihat, mengubah, dan menghapus data Mahasiswa & Dosen UPN; `peran`, `nama`, `jenis_kelamin` tervalidasi wajib, serta `npm` wajib & unik untuk `Mahasiswa` (opsional untuk `Dosen`) dengan angka nol di depan tetap terjaga.
+- [ ] Pengguna dapat menambah, melihat, mengubah, dan menghapus data Mahasiswa & Dosen UPN; `peran` dan `nama` tervalidasi wajib, serta `npm` wajib & unik untuk `Mahasiswa` (opsional untuk `Dosen`) dengan angka nol di depan tetap terjaga.
 - [ ] `email_upn` otomatis ter-generate `<npm>@student.upnjatim.ac.id` untuk `Mahasiswa` dan diisi manual untuk `Dosen`; setiap orang dapat menyimpan banyak email tambahan (`Email`) serta banyak alamat (`Alamat`).
 - [ ] Setiap mahasiswa dapat memiliki 1 catatan pribadi (`catatan`) yang dapat diubah/diganti langsung.
 - [ ] Pencarian kata kunci bekerja instan (< 100 ms), dan mengklik langsung nilai/value mana pun otomatis menyalinnya ke clipboard untuk ditempel ke aplikasi lain.

@@ -383,7 +383,9 @@ public struct MainWindowView: View {
                 if !p.npm.isEmpty {
                     CopyableValueRow(label: p.peran == .dosen ? "NIP" : "NPM", value: p.npm, onCopy: state.copyToClipboard)
                 }
-                CopyableValueRow(label: "Jenis Kelamin", value: p.jenisKelamin.rawValue, onCopy: state.copyToClipboard)
+                if let jk = p.jenisKelamin {
+                    CopyableValueRow(label: "Jenis Kelamin", value: jk.rawValue, onCopy: state.copyToClipboard)
+                }
                 if !p.tanggalLahir.isEmpty {
                     CopyableValueRow(label: "Tanggal Lahir", value: p.tanggalLahir, onCopy: state.copyToClipboard)
                 }

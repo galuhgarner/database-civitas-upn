@@ -81,6 +81,7 @@ func runTests() throws {
     assertTrue(summary.inserted == 1 && summary.errors.isEmpty, "Paste import succeeded")
 
     let siti = try db.getPersonByNPM("24081010099")
+    assertTrue(siti?.jenisKelamin == nil, "Optional jenis_kelamin stays nil when omitted")
     assertTrue(siti?.extraData["Asal SMA"] == "SMAN 5 Surabaya", "Kolom Tambahan imported via createNew")
     assertTrue(siti?.emailUpn == "24081010099@student.upnjatim.ac.id", "Email UPN generated on import")
     assertTrue(siti?.angkatan == "2024", "Angkatan derived from first 2 digits of NPM")

@@ -43,7 +43,7 @@ public struct CivitasPerson: Identifiable, Hashable, Codable {
     public var peran: Peran
     public var npm: String
     public var nama: String
-    public var jenisKelamin: JenisKelamin
+    public var jenisKelamin: JenisKelamin?
     public var tanggalLahir: String
     public var prodi: String
     public var fakultas: String
@@ -66,7 +66,7 @@ public struct CivitasPerson: Identifiable, Hashable, Codable {
         peran: Peran = .mahasiswa,
         npm: String = "",
         nama: String = "",
-        jenisKelamin: JenisKelamin = .lakiLaki,
+        jenisKelamin: JenisKelamin? = nil,
         tanggalLahir: String = "",
         prodi: String = "",
         fakultas: String = "",

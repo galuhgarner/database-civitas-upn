@@ -215,7 +215,7 @@ public final class DatabaseManager {
                 defer { sqlite3_finalize(stmt) }
 
                 let fields = [
-                    person.peran.rawValue, person.npm, person.nama, person.jenisKelamin.rawValue,
+                    person.peran.rawValue, person.npm, person.nama, person.jenisKelamin?.rawValue ?? "",
                     person.tanggalLahir, person.prodi, person.fakultas, person.angkatan,
                     person.noHp, person.emailUpn, person.sosialIg, person.sosialTiktok,
                     person.sosialLinkedin, person.tags, person.catatan, extraJson, now, now
@@ -243,7 +243,7 @@ public final class DatabaseManager {
                 defer { sqlite3_finalize(stmt) }
 
                 let fields = [
-                    person.peran.rawValue, person.npm, person.nama, person.jenisKelamin.rawValue,
+                    person.peran.rawValue, person.npm, person.nama, person.jenisKelamin?.rawValue ?? "",
                     person.tanggalLahir, person.prodi, person.fakultas, person.angkatan,
                     person.noHp, person.emailUpn, person.sosialIg, person.sosialTiktok,
                     person.sosialLinkedin, person.tags, person.catatan, extraJson, now
@@ -461,7 +461,7 @@ public final class DatabaseManager {
         let peran = Peran(rawValue: colStr(1)) ?? .mahasiswa
         let npm = colStr(2)
         let nama = colStr(3)
-        let jk = JenisKelamin(rawValue: colStr(4)) ?? .lakiLaki
+        let jk = JenisKelamin(rawValue: colStr(4))
         let tgl = colStr(5)
         let prodi = colStr(6)
         let fakultas = colStr(7)

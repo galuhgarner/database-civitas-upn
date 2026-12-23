@@ -133,6 +133,9 @@ public struct MenuBarView: View {
     }
 
     private func focusOrOpenMainWindow() {
+        if NSApp.activationPolicy() != .regular {
+            NSApp.setActivationPolicy(.regular)
+        }
         if let existing = NSApp.windows.first(where: {
             $0.canBecomeMain && ($0.title == "Database Civitas UPN" || ($0.identifier?.rawValue.contains("main") ?? false))
         }) {

@@ -101,8 +101,9 @@ public struct PersonFormView: View {
                     TextField("Nama Lengkap", text: $ui.draft.nama, prompt: Text("Wajib"))
 
                     Picker("Jenis Kelamin", selection: $ui.draft.jenisKelamin) {
+                        Text("Tidak diisi").tag(JenisKelamin?.none)
                         ForEach(JenisKelamin.allCases) { jk in
-                            Text(jk.rawValue).tag(jk)
+                            Text(jk.rawValue).tag(JenisKelamin?.some(jk))
                         }
                     }
 

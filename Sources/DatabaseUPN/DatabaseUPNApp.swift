@@ -1,17 +1,71 @@
+import AppKit
 import SwiftUI
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var observers: [Any] = []
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let nc = NotificationCenter.default
+        observers.append(
+            nc.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { [weak self] notif in
+                guard let closingWindow = notif.object as? NSWindow,
+                      self?.isMainAppWindow(closingWindow) == true else { return }
+                DispatchQueue.main.async {
+                    self?.syncDockVisibility(excluding: closingWindow)
+                }
+            }
+        )
+        observers.append(
+            nc.addObserver(forName: NSWindow.didBecomeMainNotification, object: nil, queue: .main) { [weak self] notif in
+                guard let win = notif.object as? NSWindow,
+                      self?.isMainAppWindow(win) == true else { return }
+                if NSApp.activationPolicy() != .regular {
+                    NSApp.setActivationPolicy(.regular)
+                }
+            }
+        )
+    }
+
+    private func isMainAppWindow(_ window: NSWindow) -> Bool {
+        window.canBecomeMain && (
+            window.title == "Database Civitas UPN" ||
+            (window.identifier?.rawValue.contains("main") ?? false)
+        )
+    }
+
+    private func syncDockVisibility(excluding closingWindow: NSWindow) {
+        let hasOtherVisibleMain = NSApp.windows.contains { win in
+            win !== closingWindow && win.isVisible && isMainAppWindow(win)
+        }
+        if !hasOtherVisibleMain {
+            NSApp.setActivationPolicy(.accessory)
+        }
+    }
+}
 
 @main
 struct DatabaseUPNApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var state = AppState()
+    @StateObject private var updateChecker = UpdateChecker()
     @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
         WindowGroup("Database Civitas UPN", id: "main") {
             MainWindowView(state: state)
                 .frame(minWidth: 820, minHeight: 540)
+                .sheet(isPresented: $updateChecker.showUpdateSheet) {
+                    CheckUpdatesView(checker: updateChecker)
+                }
         }
         .defaultSize(width: 980, height: 640)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates...") {
+                    updateChecker.openCheckWindow()
+                }
+            }
+
             CommandGroup(replacing: .newItem) {
                 Button("New Window") {
                     openWindow(id: "main")

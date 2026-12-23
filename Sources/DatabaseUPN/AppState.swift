@@ -113,7 +113,7 @@ public final class AppState: ObservableObject {
         lines.append("Peran: \(p.peran.rawValue)")
         if !p.npm.isEmpty { lines.append("\(p.peran == .dosen ? "NIP" : "NPM"): \(p.npm)") }
         lines.append("Nama: \(p.nama)")
-        lines.append("Jenis Kelamin: \(p.jenisKelamin.rawValue)")
+        if let jk = p.jenisKelamin { lines.append("Jenis Kelamin: \(jk.rawValue)") }
         if !p.tanggalLahir.isEmpty { lines.append("Tanggal Lahir: \(p.tanggalLahir)") }
         if p.peran == .mahasiswa {
             if !p.prodi.isEmpty { lines.append("Prodi: \(p.prodi)") }

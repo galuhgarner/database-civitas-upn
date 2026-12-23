@@ -202,7 +202,12 @@ public enum IOHandler {
                     case "nama":
                         person.nama = val
                     case "jenis_kelamin":
-                        person.jenisKelamin = val.lowercased().hasPrefix("p") ? .perempuan : .lakiLaki
+                        let low = val.lowercased()
+                        if low.hasPrefix("p") {
+                            person.jenisKelamin = .perempuan
+                        } else if low.hasPrefix("l") {
+                            person.jenisKelamin = .lakiLaki
+                        }
                     case "tanggal_lahir":
                         person.tanggalLahir = val
                     case "prodi":
@@ -261,7 +266,7 @@ public enum IOHandler {
                         var merged = existing
                         merged.peran = person.peran
                         if !person.nama.isEmpty { merged.nama = person.nama }
-                        merged.jenisKelamin = person.jenisKelamin
+                        if let jk = person.jenisKelamin { merged.jenisKelamin = jk }
                         if !person.tanggalLahir.isEmpty { merged.tanggalLahir = person.tanggalLahir }
                         if !person.prodi.isEmpty { merged.prodi = person.prodi }
                         if !person.fakultas.isEmpty { merged.fakultas = person.fakultas }
@@ -326,7 +331,7 @@ public enum IOHandler {
             let emailStr = p.emails.map { $0.label.isEmpty ? $0.address : "\($0.label): \($0.address)" }.joined(separator: " | ")
             let addrStr = p.addresses.map { $0.label.isEmpty ? $0.address : "\($0.label): \($0.address)" }.joined(separator: " | ")
             var row = [
-                p.peran.rawValue, p.npm, p.nama, p.jenisKelamin.rawValue, p.tanggalLahir,
+                p.peran.rawValue, p.npm, p.nama, p.jenisKelamin?.rawValue ?? "", p.tanggalLahir,
                 p.prodi, p.fakultas, p.angkatan, p.noHp, p.emailUpn,
                 emailStr, addrStr, p.sosialIg, p.sosialTiktok, p.sosialLinkedin, p.tags, p.catatan
             ]
