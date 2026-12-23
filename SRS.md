@@ -123,6 +123,7 @@ Dokumen ini mendefinisikan kebutuhan fungsional, non-fungsional, struktur data, 
 | 13 | `sosial_linkedin` | Teks | Tidak (Opsional) | Akun / URL LinkedIn |
 | 14 | `tags` | Teks | Tidak (Opsional) | Label bebas dipisah koma (termasuk info seperti kenal di mana, komunitas, dll.) |
 | 15 | `catatan` | Teks | Tidak (Opsional) | 1 catatan pribadi per orang (dapat diubah/diganti langsung) |
+| 16 | `photo_path` | Teks | Tidak (Opsional) | Foto profil unggahan pengguna; jika kosong warna inisial mengikuti gender (pink: Perempuan, biru: Laki-laki, abu-abu: kosong) |
 
 #### Entitas 2: `Email` (Multi-Email — Opsional)
 - Relasi **1-to-many** ke `Civitas_UPN` sehingga satu orang dapat memiliki banyak email tambahan (`email1`, `email2`, `email3`, dst.) beserta label opsional (misal: `Pribadi`, `Kerja`, `Organisasi`).

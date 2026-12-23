@@ -55,6 +55,7 @@ public struct CivitasPerson: Identifiable, Hashable, Codable {
     public var sosialLinkedin: String
     public var tags: String
     public var catatan: String
+    public var photoPath: String
     public var emails: [EmailEntry]
     public var addresses: [AddressEntry]
     public var extraData: [String: String]
@@ -78,6 +79,7 @@ public struct CivitasPerson: Identifiable, Hashable, Codable {
         sosialLinkedin: String = "",
         tags: String = "",
         catatan: String = "",
+        photoPath: String = "",
         emails: [EmailEntry] = [],
         addresses: [AddressEntry] = [],
         extraData: [String: String] = [:],
@@ -100,6 +102,7 @@ public struct CivitasPerson: Identifiable, Hashable, Codable {
         self.sosialLinkedin = sosialLinkedin
         self.tags = tags
         self.catatan = catatan
+        self.photoPath = photoPath
         self.emails = emails
         self.addresses = addresses
         self.extraData = extraData

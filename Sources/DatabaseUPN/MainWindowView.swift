@@ -289,22 +289,13 @@ public struct MainWindowView: View {
                 .padding(.vertical, 1)
             } else {
                 HStack(spacing: 10) {
-                    Circle()
-                        .fill(
-                            isSelected
-                            ? Color.white.opacity(0.25)
-                            : (person.peran == .mahasiswa ? Color.accentColor.opacity(0.18) : Color.orange.opacity(0.18))
-                        )
-                        .frame(width: 32, height: 32)
-                        .overlay {
-                            Text(String(person.nama.prefix(1)).uppercased())
-                                .font(.callout.bold())
-                                .foregroundStyle(
-                                    isSelected
-                                    ? Color.white
-                                    : (person.peran == .mahasiswa ? Color.accentColor : Color.orange)
-                                )
-                        }
+                    AvatarView(
+                        nama: person.nama,
+                        jenisKelamin: person.jenisKelamin,
+                        photoURL: state.db.photoURL(for: person.photoPath),
+                        size: 32,
+                        isSelected: isSelected
+                    )
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text(person.nama)
@@ -330,14 +321,12 @@ public struct MainWindowView: View {
         Form {
             Section {
                 HStack(spacing: 14) {
-                    Circle()
-                        .fill(p.peran == .mahasiswa ? Color.accentColor.opacity(0.18) : Color.orange.opacity(0.18))
-                        .frame(width: 52, height: 52)
-                        .overlay {
-                            Text(String(p.nama.prefix(1)).uppercased())
-                                .font(.title2.bold())
-                                .foregroundStyle(p.peran == .mahasiswa ? Color.accentColor : Color.orange)
-                        }
+                    AvatarView(
+                        nama: p.nama,
+                        jenisKelamin: p.jenisKelamin,
+                        photoURL: state.db.photoURL(for: p.photoPath),
+                        size: 52
+                    )
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(p.nama)

@@ -108,7 +108,18 @@ func runTests() throws {
     let restored = try db.getPersonByNPM("24081010099")
     assertTrue(restored?.extraData["Asal SMA"] == "SMAN 5 Surabaya", "Kolom Tambahan preserved in XLSX round-trip")
 
-    print("ALL SWIFT CORE & IO TESTS PASSED (14/14 assertions)")
+    // 3. Profile photo save & persistence
+    let sampleImg = tempDir.appendingPathComponent("avatar.png")
+    try Data([0x89, 0x50, 0x4E, 0x47]).write(to: sampleImg)
+    let savedPhotoName = try db.savePhoto(from: sampleImg)
+    var withPhoto = restored!
+    withPhoto.photoPath = savedPhotoName
+    _ = try db.savePerson(withPhoto)
+    let reloadedPhoto = try db.getPersonByNPM("24081010099")
+    assertTrue(reloadedPhoto?.photoPath == savedPhotoName, "Photo path saved")
+    assertTrue(db.photoURL(for: savedPhotoName) != nil, "Photo file exists in photos dir")
+
+    print("ALL SWIFT CORE & IO TESTS PASSED (16/16 assertions)")
 }
 
 @main

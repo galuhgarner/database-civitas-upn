@@ -1,4 +1,6 @@
+import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct PerPersonFieldEntry: Identifiable {
     let id = UUID()
@@ -70,6 +72,34 @@ public struct PersonFormView: View {
     public var body: some View {
         NavigationStack {
             Form {
+                Section("Foto Profil (Opsional)") {
+                    HStack(spacing: 14) {
+                        AvatarView(
+                            nama: ui.draft.nama.isEmpty ? "?" : ui.draft.nama,
+                            jenisKelamin: ui.draft.jenisKelamin,
+                            photoURL: state.db.photoURL(for: ui.draft.photoPath),
+                            size: 54
+                        )
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: 8) {
+                                Button("Pilih Foto...") {
+                                    pickPhoto()
+                                }
+                                if !ui.draft.photoPath.isEmpty {
+                                    Button("Hapus Foto", role: .destructive) {
+                                        ui.draft.photoPath = ""
+                                    }
+                                }
+                            }
+                            Text("Format PNG, JPG, atau HEIC")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+
                 Section("Identitas Utama") {
                     Picker("Peran", selection: $ui.draft.peran) {
                         ForEach(Peran.allCases) { role in
@@ -301,6 +331,19 @@ public struct PersonFormView: View {
             }
         }
         .frame(width: 560, height: 660)
+    }
+
+    private func pickPhoto() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.image]
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let savedName = try state.db.savePhoto(from: url)
+            ui.draft.photoPath = savedName
+        } catch {
+            ui.validationError = "Gagal menyimpan foto: \(error.localizedDescription)"
+        }
     }
 
     private func save() {

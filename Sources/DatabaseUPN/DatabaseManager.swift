@@ -99,6 +99,7 @@ public final class DatabaseManager {
                 sosial_linkedin TEXT NOT NULL DEFAULT '',
                 tags TEXT NOT NULL DEFAULT '',
                 catatan TEXT NOT NULL DEFAULT '',
+                photo_path TEXT NOT NULL DEFAULT '',
                 extra_data TEXT NOT NULL DEFAULT '{}',
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
@@ -115,6 +116,11 @@ public final class DatabaseManager {
         )
 
         try execute("CREATE INDEX IF NOT EXISTS idx_civitas_nama ON civitas(nama);")
+
+        // Auto-migrate photo_path for existing databases
+        if try !columnExists("photo_path", in: "civitas") {
+            try execute("ALTER TABLE civitas ADD COLUMN photo_path TEXT NOT NULL DEFAULT '';")
+        }
 
         try execute(
             """
@@ -139,6 +145,44 @@ public final class DatabaseManager {
             );
             """
         )
+    }
+
+    private func columnExists(_ column: String, in table: String) throws -> Bool {
+        let sql = "PRAGMA table_info(\(table));"
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else {
+            throw DatabaseError.queryFailed(lastErrorMessage())
+        }
+        defer { sqlite3_finalize(stmt) }
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            if let namePtr = sqlite3_column_text(stmt, 1),
+               String(cString: namePtr) == column {
+                return true
+            }
+        }
+        return false
+    }
+
+    // MARK: - Profile Photos
+
+    public var photosDirectoryURL: URL {
+        dbURL.deletingLastPathComponent().appendingPathComponent("photos", isDirectory: true)
+    }
+
+    public func photoURL(for photoPath: String) -> URL? {
+        let clean = photoPath.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return nil }
+        let url = photosDirectoryURL.appendingPathComponent(clean)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
+    }
+
+    public func savePhoto(from sourceURL: URL) throws -> String {
+        try FileManager.default.createDirectory(at: photosDirectoryURL, withIntermediateDirectories: true)
+        let ext = sourceURL.pathExtension.isEmpty ? "jpg" : sourceURL.pathExtension.lowercased()
+        let fileName = "\(UUID().uuidString).\(ext)"
+        let destURL = photosDirectoryURL.appendingPathComponent(fileName)
+        try FileManager.default.copyItem(at: sourceURL, to: destURL)
+        return fileName
     }
 
     // MARK: - Validation & Normalization
@@ -205,8 +249,8 @@ public final class DatabaseManager {
                         peran, npm, nama, jenis_kelamin, tanggal_lahir,
                         prodi, fakultas, angkatan, no_hp, email_upn,
                         sosial_ig, sosial_tiktok, sosial_linkedin, tags, catatan,
-                        extra_data, created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                        photo_path, extra_data, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                     """
                 var stmt: OpaquePointer?
                 guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK else {
@@ -218,7 +262,8 @@ public final class DatabaseManager {
                     person.peran.rawValue, person.npm, person.nama, person.jenisKelamin?.rawValue ?? "",
                     person.tanggalLahir, person.prodi, person.fakultas, person.angkatan,
                     person.noHp, person.emailUpn, person.sosialIg, person.sosialTiktok,
-                    person.sosialLinkedin, person.tags, person.catatan, extraJson, now, now
+                    person.sosialLinkedin, person.tags, person.catatan, person.photoPath,
+                    extraJson, now, now
                 ]
                 for (idx, val) in fields.enumerated() {
                     sqlite3_bind_text(stmt, Int32(idx + 1), val, -1, SQLITE_TRANSIENT)
@@ -233,7 +278,7 @@ public final class DatabaseManager {
                         peran = ?, npm = ?, nama = ?, jenis_kelamin = ?, tanggal_lahir = ?,
                         prodi = ?, fakultas = ?, angkatan = ?, no_hp = ?, email_upn = ?,
                         sosial_ig = ?, sosial_tiktok = ?, sosial_linkedin = ?, tags = ?, catatan = ?,
-                        extra_data = ?, updated_at = ?
+                        photo_path = ?, extra_data = ?, updated_at = ?
                     WHERE id = ?;
                     """
                 var stmt: OpaquePointer?
@@ -246,12 +291,13 @@ public final class DatabaseManager {
                     person.peran.rawValue, person.npm, person.nama, person.jenisKelamin?.rawValue ?? "",
                     person.tanggalLahir, person.prodi, person.fakultas, person.angkatan,
                     person.noHp, person.emailUpn, person.sosialIg, person.sosialTiktok,
-                    person.sosialLinkedin, person.tags, person.catatan, extraJson, now
+                    person.sosialLinkedin, person.tags, person.catatan, person.photoPath,
+                    extraJson, now
                 ]
                 for (idx, val) in fields.enumerated() {
                     sqlite3_bind_text(stmt, Int32(idx + 1), val, -1, SQLITE_TRANSIENT)
                 }
-                sqlite3_bind_int64(stmt, 18, person.id)
+                sqlite3_bind_int64(stmt, 19, person.id)
                 guard sqlite3_step(stmt) == SQLITE_DONE else {
                     throw DatabaseError.queryFailed(lastErrorMessage())
                 }
@@ -473,9 +519,10 @@ public final class DatabaseManager {
         let linkedin = colStr(13)
         let tags = colStr(14)
         let catatan = colStr(15)
-        let extraJson = colStr(16)
-        let createdAt = colStr(17)
-        let updatedAt = colStr(18)
+        let photoPath = colStr(16)
+        let extraJson = colStr(17)
+        let createdAt = colStr(18)
+        let updatedAt = colStr(19)
 
         var extra: [String: String] = [:]
         if let data = extraJson.data(using: .utf8),
@@ -503,6 +550,7 @@ public final class DatabaseManager {
             sosialLinkedin: linkedin,
             tags: tags,
             catatan: catatan,
+            photoPath: photoPath,
             emails: emails,
             addresses: addresses,
             extraData: extra,

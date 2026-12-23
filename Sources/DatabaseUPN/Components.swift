@@ -1,4 +1,56 @@
+import AppKit
 import SwiftUI
+
+public struct AvatarView: View {
+    public let nama: String
+    public let jenisKelamin: JenisKelamin?
+    public let photoURL: URL?
+    public let size: CGFloat
+    public let isSelected: Bool
+
+    public init(
+        nama: String,
+        jenisKelamin: JenisKelamin?,
+        photoURL: URL?,
+        size: CGFloat = 32,
+        isSelected: Bool = false
+    ) {
+        self.nama = nama
+        self.jenisKelamin = jenisKelamin
+        self.photoURL = photoURL
+        self.size = size
+        self.isSelected = isSelected
+    }
+
+    private var fallbackColor: Color {
+        switch jenisKelamin {
+        case .perempuan: return .pink
+        case .lakiLaki: return .blue
+        case nil: return .gray
+        }
+    }
+
+    public var body: some View {
+        Group {
+            if let photoURL, let nsImage = NSImage(contentsOf: photoURL) {
+                Image(nsImage: nsImage)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size, height: size)
+                    .clipShape(Circle())
+            } else {
+                Circle()
+                    .fill(isSelected ? Color.white.opacity(0.25) : fallbackColor.opacity(0.20))
+                    .frame(width: size, height: size)
+                    .overlay {
+                        Text(String(nama.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
+                            .font(.system(size: size * 0.44, weight: .bold))
+                            .foregroundStyle(isSelected ? Color.white : fallbackColor)
+                    }
+            }
+        }
+    }
+}
 
 final class CopyRowModel: ObservableObject {
     @Published var justCopied = false
