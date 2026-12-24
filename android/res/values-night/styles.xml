@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#0B6B45</item>
+        <item name="android:colorAccent">#0B6B45</item>
+        <item name="android:statusBarColor">#073823</item>
+        <item name="android:windowBackground">@color/surface</item>
+    </style>
+    <style name="Page" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimaryDark">#073823</item>
+        <item name="android:colorAccent">#0B6B45</item>
+    </style>
+    <style name="FormPage" parent="App">
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Sheet" parent="android:Theme.Material.Dialog.NoActionBar">
+        <item name="android:colorAccent">#0B6B45</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+</resources>

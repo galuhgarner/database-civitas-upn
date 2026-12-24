@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:gravity="center_vertical" android:padding="8dp"
+    android:background="@drawable/widget_back">
+    <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/logo"
+        android:contentDescription="Logo" />
+    <TextView android:id="@+id/search" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp"
+        android:layout_marginLeft="8dp" android:layout_marginRight="8dp" android:paddingLeft="16dp"
+        android:gravity="center_vertical" android:maxLines="1" android:text="Cari nama atau NPM"
+        android:textColor="@color/muted" android:textSize="15sp" android:background="@drawable/widget_field" />
+    <TextView android:id="@+id/add" android:layout_width="40dp" android:layout_height="40dp" android:gravity="center"
+        android:text="+" android:textSize="24sp" android:textColor="#17211D" android:background="@drawable/widget_add" />
+</LinearLayout>
