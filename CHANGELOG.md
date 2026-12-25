@@ -6,6 +6,9 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), da
 
 ## [Unreleased]
 
+### Added
+- Aplikasi Android di folder `android/`, lihat [changelog Android](android/CHANGELOG.md).
+
 ## [1.3.0] - 2026-12-23
 
 ### Added

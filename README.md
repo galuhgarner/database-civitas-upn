@@ -1,5 +1,7 @@
 # Database Civitas UPN
 
+Tersedia untuk **macOS** dan **[Android](android/)**.
+
 Aplikasi native macOS (SwiftUI + SQLite) yang berjalan **100% offline** untuk menyimpan, mencari, menyaring, dan menyalin data **Mahasiswa & Dosen UPN** secara cepat sebagai pengganti spreadsheet/Excel.
 
 ## Fitur Utama
@@ -46,6 +48,10 @@ swift run DatabaseUPN
 # Membuat installer .dmg di folder dist/
 ./build_dmg.sh
 ```
+
+## Versi Android
+
+Fitur, cara pemasangan, dan cara build ada di folder [android](android/). APK tersedia di halaman [Releases](../../releases) pada rilis bertag `android-v...`, misalnya `android-v1.1.0`.
 
 ## Lisensi
 
