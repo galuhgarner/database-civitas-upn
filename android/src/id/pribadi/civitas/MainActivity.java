@@ -26,6 +26,7 @@ import java.util.*;
 public class MainActivity extends Activity {
     private static final int OPEN_IMPORT = 1, OPEN_RESTORE = 2, SAVE = 3, PHOTO = 4, FOLDER = 5;
     private Backup backup;
+    private Update update;
     private boolean savingBackup;
     private TextView reminder;
     private LinearLayout empty;
@@ -96,6 +97,7 @@ public class MainActivity extends Activity {
                 == Configuration.UI_MODE_NIGHT_YES);
         db = new Db(this);
         backup = new Backup(this);
+        update = new Update(this);
         if (state != null) photoFor = state.getLong("photoFor");
 
         LinearLayout root = new LinearLayout(this);
@@ -263,7 +265,10 @@ public class MainActivity extends Activity {
         setContentView(screen);
         noAutofill(screen);
         reload();
-        if (state == null) handle(getIntent());
+        if (state == null) {
+            handle(getIntent());
+            update.check(false);
+        }
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -519,7 +524,8 @@ public class MainActivity extends Activity {
     private void moreSheet() {
         menu("Data", new String[]{"Tempel teks", "Impor file (CSV / Excel)", "Ekspor data", "Statistik",
                 "#Cadangan", "Cadangan" + (backup.enabled() ? " (otomatis aktif)" : ""), "Pulihkan database",
-                "#Tampilan", "Tema: " + THEMES[Ui.dark ? 1 : 0]}, new Choice() {
+                "#Tampilan", "Tema: " + THEMES[Ui.dark ? 1 : 0],
+                "#Aplikasi", "Periksa pembaruan (versi " + update.version() + ")"}, new Choice() {
             public void pick(int i) {
                 try {
                     if (i == 0) paste();
@@ -528,6 +534,7 @@ public class MainActivity extends Activity {
                     else if (i == 3) message("Statistik", db.stats());
                     else if (i == 5) backupSheet();
                     else if (i == 8) themeSheet();
+                    else if (i == 10) update.check(true);
                     else confirm("Semua data di ponsel ini akan diganti dengan isi file cadangan.",
                             new Runnable() { public void run() { open(OPEN_RESTORE); } });
                 } catch (Exception e) { error(e); }

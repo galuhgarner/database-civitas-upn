@@ -203,6 +203,16 @@ final class Core {
 
     private static final String NS = "http://schemas.openxmlformats.org/";
 
+    static boolean newer(String candidate, String current) {
+        if (!candidate.matches("\\d{1,6}(\\.\\d{1,6}){0,2}")) return false;
+        String[] a = candidate.split("\\."), b = current.split("\\.");
+        for (int i = 0; i < 3; i++) {
+            int x = i < a.length ? Integer.parseInt(a[i]) : 0, y = i < b.length ? Integer.parseInt(b[i]) : 0;
+            if (x != y) return x > y;
+        }
+        return false;
+    }
+
     static String column(int index) {
         String name = "";
         for (int n = index; n >= 0; n = n / 26 - 1) name = (char) ('A' + n % 26) + name;

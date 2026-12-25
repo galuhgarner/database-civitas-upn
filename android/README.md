@@ -1,6 +1,6 @@
 # Database Civitas UPN untuk Android
 
-Aplikasi Android offline untuk menyimpan, mencari, dan menyalin data mahasiswa dan dosen UPN. Dibuat berdasarkan versi macOS di repositori ini.
+Aplikasi Android yang berjalan offline untuk menyimpan, mencari, dan menyalin data mahasiswa dan dosen UPN. Dibuat berdasarkan versi macOS di repositori ini.
 
 ## Fitur
 
@@ -13,6 +13,7 @@ Aplikasi Android offline untuk menyimpan, mencari, dan menyalin data mahasiswa d
 - Cadangan otomatis (7 hari terakhir), pengingat cadangan, dan pulihkan database
 - Widget pencarian di layar utama
 - Tema terang dan gelap
+- Pembaruan dari dalam aplikasi
 
 ## Pemasangan
 
@@ -26,17 +27,14 @@ Membutuhkan Android 8.0 atau lebih baru.
 
 **APK resmi di halaman Releases aman dipasang.** Peringatan muncul karena aplikasi dipasang dari luar Play Store dan developernya belum terdaftar di Google, bukan karena ditemukan virus.
 
-- Tidak meminta izin apa pun, termasuk internet, sehingga aplikasi tidak bisa mengirim data sendiri.
+- Internet hanya dipakai untuk memeriksa dan mengunduh pembaruan dari GitHub. Data civitas tidak dikirim.
+- Izin pemasangan aplikasi hanya dipakai untuk memasang pembaruan, dan Android tetap meminta persetujuan Anda.
 - Tidak memakai pustaka pihak ketiga, iklan, atau pelacak.
 - Seluruh kode sumbernya bisa diperiksa di folder ini.
 
-Lanjutkan hanya jika APK diunduh dari halaman Releases repositori ini. Untuk memastikan file rilis 1.0.0 tidak berubah, cocokkan SHA-256-nya:
+Lanjutkan hanya jika APK diunduh dari halaman Releases repositori ini. SHA-256 tiap rilis tercantum di catatan rilisnya.
 
-```
-1563234b8d46fbb5790aa12b537dba3394569e259cad10405688fa8216b51647
-```
-
-[Hasil pemindaian VirusTotal](https://www.virustotal.com/gui/file/1563234b8d46fbb5790aa12b537dba3394569e259cad10405688fa8216b51647/detection): 0 deteksi saat diperiksa pada 24 Desember 2026.
+[Hasil pemindaian VirusTotal untuk versi 1.1.0](https://www.virustotal.com/gui/file/4a6ff3412f4ee8eaa3a1da9ca20306e4ead3c92e5fcedf5af73158d1ce8224b4)
 
 - **Pemindaian aplikasi disarankan** (Play Protect): ketuk **Pindai aplikasi**, tunggu hasilnya, lalu lanjutkan jika dinyatakan aman.
 - **Tidak dapat memverifikasi developer aplikasi**: ketuk **Tetap instal**, bukan **Tutup**, lalu konfirmasi jika diminta.
@@ -44,6 +42,10 @@ Lanjutkan hanya jika APK diunduh dari halaman Releases repositori ini. Untuk mem
 Jika tidak ada pilihan untuk melanjutkan, lihat [panduan verifikasi developer Android](https://developer.android.com/developer-verification). Play Protect tidak perlu dimatikan.
 
 Cadangkan data sebelum memperbarui aplikasi.
+
+## Pembaruan
+
+Aplikasi memeriksa rilis baru paling banyak sekali sehari saat dibuka, atau lewat **⋮ → Periksa pembaruan**. Pembaruan bersifat pilihan: tanpa internet atau tanpa memperbarui, aplikasi tetap bisa dipakai penuh. Saat memperbarui pertama kali, Android dapat meminta izin **Instal aplikasi tidak dikenal** untuk Civitas UPN.
 
 ## Cara Pakai
 
@@ -66,7 +68,7 @@ Keterbatasan:
 
 ## Privasi
 
-Aplikasi tidak meminta izin internet. File cadangan dan ekspor berisi data pribadi dan tidak dienkripsi, jadi simpan di tempat aman.
+Data civitas tersimpan di perangkat. Internet hanya dipakai untuk pembaruan. File cadangan dan ekspor berisi data pribadi dan tidak dienkripsi, jadi simpan di tempat aman.
 
 ## Build (Ubuntu)
 
@@ -91,6 +93,8 @@ java -cp build/test id.pribadi.civitas.CoreTest ../dosen_bisnis_digital.csv
 ```
 
 ## Versi
+
+Untuk merilis: naikkan `versionCode` dan `versionName`, buat rilis bertag `android-v<versi>`, lalu lampirkan APK yang ditandatangani dengan kunci yang sama.
 
 Riwayat perubahan ada di [CHANGELOG.md](CHANGELOG.md). Rilis Android memakai tag `android-v<versi>`.
 

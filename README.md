@@ -51,7 +51,7 @@ swift run DatabaseUPN
 
 ## Versi Android
 
-Fitur, cara pemasangan, dan cara build ada di folder [android](android/). APK tersedia di halaman [Releases](../../releases) pada rilis bertag `android-v1.0.0`.
+Fitur, cara pemasangan, dan cara build ada di folder [android](android/). APK tersedia di halaman [Releases](../../releases) pada rilis bertag `android-v...`, misalnya `android-v1.1.0`.
 
 ## Lisensi
 

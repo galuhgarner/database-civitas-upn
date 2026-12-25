@@ -32,6 +32,8 @@ public class CoreTest {
         boolean rejected = false;
         try { Core.extras("Hobi: baca\ntanpa titik dua"); } catch (IllegalArgumentException e) { rejected = true; }
         ok(rejected, "extras tidak lengkap harus ditolak");
+        ok(Core.newer("1.1.0", "1.0.0") && Core.newer("1.10.0", "1.9.3") && !Core.newer("1.1.0", "1.1.0")
+                && !Core.newer("1.0.0", "1.1.0") && !Core.newer("2.0-beta", "1.1.0"), "versi");
         System.out.println("semua lulus");
     }
 }

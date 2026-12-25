@@ -4,6 +4,14 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), da
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- Pemeriksaan pembaruan otomatis (sekali sehari) dan lewat menu, serta pemasangan pembaruan dari dalam aplikasi.
+
+### Changed
+- Aplikasi kini meminta izin internet dan pemasangan aplikasi, khusus untuk pembaruan. Fitur lain tetap offline.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added
