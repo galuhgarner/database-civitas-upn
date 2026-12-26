@@ -1,18 +1,29 @@
-# Database Civitas UPN
-
-Aplikasi offline untuk menyimpan, mencari, menyaring, dan menyalin data **Mahasiswa & Dosen UPN** secara cepat sebagai pengganti spreadsheet/Excel.
-
-Tersedia untuk **macOS** dan **Android** dengan skema database yang kompatibel.
-
-## Navigasi Cepat
-
-- [Platform & Unduhan](#platform--unduhan)
-- [Perbandingan Fitur](#perbandingan-fitur)
-- [Cara Instalasi](#cara-instalasi)
-- [Kompatibilitas Data & Contoh Import](#kompatibilitas-data--contoh-import)
-- [Struktur Repositori](#struktur-repositori)
-- [Build dari Source Code](#build-dari-source-code)
-- [Changelog & Lisensi](#changelog--lisensi)
+<div align="center">
+  <img src="android/res/drawable-xxxhdpi/logo.png" alt="Logo Database Civitas UPN" width="120" />
+  <h1>Database Civitas UPN</h1>
+  <p>
+    Aplikasi offline untuk menyimpan, mencari, menyaring, dan menyalin data <strong>Mahasiswa &amp; Dosen UPN</strong> secara cepat sebagai pengganti spreadsheet/Excel.
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/macOS-14.0%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 14.0+" />
+    <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
+    <img src="https://img.shields.io/badge/Offline-100%25-2563EB?style=flat-square" alt="100% Offline" />
+    <img src="https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
+  </p>
+  <p>
+    Tersedia untuk <strong>macOS</strong> (SwiftUI) dan <strong>Android</strong> (Native Java) dengan skema database yang kompatibel.
+  </p>
+  <p>
+    <a href="#platform--unduhan">Platform &amp; Unduhan</a> •
+    <a href="#perbandingan-fitur">Perbandingan Fitur</a> •
+    <a href="#cara-instalasi">Cara Instalasi</a> •
+    <a href="#kompatibilitas-data--contoh-import">Kompatibilitas Data</a> •
+    <a href="#struktur-repositori">Struktur Repo</a> •
+    <a href="#build-dari-source-code">Build</a> •
+    <a href="#changelog--lisensi">Lisensi</a>
+  </p>
+</div>
 
 ---
 
