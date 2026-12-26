@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="android/res/drawable-xxxhdpi/logo.png" alt="Logo Database Civitas UPN" width="120" />
+  <img src="assets/app_icon.png" alt="Logo Database Civitas UPN" width="120" />
   <h1>Database Civitas UPN</h1>
   <p>
     Aplikasi offline untuk menyimpan, mencari, menyaring, dan menyalin data <strong>Mahasiswa &amp; Dosen UPN</strong> secara cepat sebagai pengganti spreadsheet/Excel.
