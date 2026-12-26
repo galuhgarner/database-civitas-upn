@@ -19,7 +19,7 @@ Aplikasi Android yang berjalan offline untuk menyimpan, mencari, dan menyalin da
 
 Membutuhkan Android 8.0 atau lebih baru.
 
-1. Buka halaman [Releases](../../../releases).
+1. Buka halaman [Releases Android](https://github.com/lumenisvara/database-civitas-upn/releases).
 2. Unduh `CivitasUPN.apk` dari rilis Android terbaru.
 3. Buka file tersebut, lalu izinkan pemasangan dari sumber itu jika diminta.
 

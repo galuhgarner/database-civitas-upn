@@ -24,7 +24,7 @@ Tersedia untuk **macOS** dan **Android** dengan skema database yang kompatibel.
 | **Kebutuhan Sistem** | macOS 14.0 (Sonoma) atau lebih baru | Android 8.0 atau lebih baru |
 | **File Rilis** | `Database Civitas UPN.dmg` | `CivitasUPN.apk` |
 | **Tag Rilis** | `v...` (mis. `v1.3.0`) | `android-v...` (mis. `android-v1.1.0`) |
-| **Unduh** | [Releases](../../releases) | [Releases](../../releases) |
+| **Unduh** | [Releases](../../releases) | [Releases Android](https://github.com/lumenisvara/database-civitas-upn/releases) |
 | **Panduan Lengkap** | README ini | [android/README.md](android/README.md) |
 | **Changelog** | [CHANGELOG.md](CHANGELOG.md) | [android/CHANGELOG.md](android/CHANGELOG.md) |
 
@@ -64,7 +64,7 @@ Tersedia untuk **macOS** dan **Android** dengan skema database yang kompatibel.
 
 ### Android
 
-1. Buka halaman [**Releases**](../../releases) di repository ini.
+1. Buka halaman [**Releases Android**](https://github.com/lumenisvara/database-civitas-upn/releases) (dikelola oleh kontributor di fork `lumenisvara/database-civitas-upn`).
 2. Unduh `CivitasUPN.apk` dari rilis bertag `android-v...` terbaru.
 3. Buka file tersebut, lalu izinkan pemasangan dari sumber itu jika diminta.
 4. Untuk penjelasan peringatan Play Protect / developer tidak dikenal, cara pembaruan, widget, dan privasi, lihat [android/README.md](android/README.md).

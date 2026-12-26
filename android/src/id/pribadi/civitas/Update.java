@@ -17,7 +17,7 @@ import org.json.JSONObject;
 
 // Pembaruan dari rilis GitHub. Tanpa internet, pengecekan otomatis diam saja dan aplikasi tetap jalan.
 final class Update {
-    private static final String RELEASES = "https://api.github.com/repos/galuhgarner/database-civitas-upn/releases";
+    private static final String RELEASES = "https://api.github.com/repos/lumenisvara/database-civitas-upn/releases";
     private static final String TAG = "android-v";
     private static final long DAY = 24L * 60 * 60 * 1000;
 
