@@ -17,7 +17,7 @@
   <p>
     <a href="#platform--unduhan">Platform &amp; Unduhan</a> •
     <a href="#perbandingan-fitur">Perbandingan Fitur</a> •
-    <a href="#cara-instalasi">Cara Instalasi</a> •
+    <a href="#instalasi">Instalasi</a> •
     <a href="#kompatibilitas-data--contoh-import">Kompatibilitas Data</a> •
     <a href="#struktur-repositori">Struktur Repo</a> •
     <a href="#build-dari-source-code">Build</a> •
@@ -65,7 +65,7 @@
 
 ---
 
-## Cara Instalasi
+## Instalasi
 
 ### macOS
 
