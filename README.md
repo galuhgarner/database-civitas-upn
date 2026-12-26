@@ -15,15 +15,32 @@
     Tersedia untuk <strong>macOS</strong> (SwiftUI) dan <strong>Android</strong> (Native Java) dengan skema database yang kompatibel.
   </p>
   <p>
+    <a href="#instalasi">Instalasi</a> •
     <a href="#platform--unduhan">Platform &amp; Unduhan</a> •
     <a href="#perbandingan-fitur">Perbandingan Fitur</a> •
-    <a href="#instalasi">Instalasi</a> •
     <a href="#kompatibilitas-data--contoh-import">Kompatibilitas Data</a> •
     <a href="#struktur-repositori">Struktur Repo</a> •
     <a href="#build-dari-source-code">Build</a> •
     <a href="#changelog--lisensi">Lisensi</a>
   </p>
 </div>
+
+---
+
+## Instalasi
+
+### macOS
+
+1. Buka halaman [**Releases**](../../releases) di repository ini.
+2. Unduh file `Database Civitas UPN.dmg` dari rilis terbaru.
+3. Buka file `.dmg` dan seret **Database Civitas UPN.app** ke folder **Applications**.
+
+### Android
+
+1. Buka halaman [**Releases Android**](https://github.com/lumenisvara/database-civitas-upn/releases) (dikelola oleh kontributor di fork `lumenisvara/database-civitas-upn`).
+2. Unduh `CivitasUPN.apk` dari rilis bertag `android-v...` terbaru.
+3. Buka file tersebut, lalu izinkan pemasangan dari sumber itu jika diminta.
+4. Untuk penjelasan peringatan Play Protect / developer tidak dikenal, cara pembaruan, widget, dan privasi, lihat [android/README.md](android/README.md).
 
 ---
 
@@ -62,23 +79,6 @@
 | Cadangan otomatis (7 hari terakhir) & pengingat | — | ✅ |
 | Tema terang & gelap | Ikuti sistem | ✅ (pilih manual) |
 | Statistik data | — | ✅ |
-
----
-
-## Instalasi
-
-### macOS
-
-1. Buka halaman [**Releases**](../../releases) di repository ini.
-2. Unduh file `Database Civitas UPN.dmg` dari rilis terbaru.
-3. Buka file `.dmg` dan seret **Database Civitas UPN.app** ke folder **Applications**.
-
-### Android
-
-1. Buka halaman [**Releases Android**](https://github.com/lumenisvara/database-civitas-upn/releases) (dikelola oleh kontributor di fork `lumenisvara/database-civitas-upn`).
-2. Unduh `CivitasUPN.apk` dari rilis bertag `android-v...` terbaru.
-3. Buka file tersebut, lalu izinkan pemasangan dari sumber itu jika diminta.
-4. Untuk penjelasan peringatan Play Protect / developer tidak dikenal, cara pembaruan, widget, dan privasi, lihat [android/README.md](android/README.md).
 
 ---
 
