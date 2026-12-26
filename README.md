@@ -1,40 +1,111 @@
 # Database Civitas UPN
 
-Tersedia untuk **macOS** dan **[Android](android/)**.
+Aplikasi offline untuk menyimpan, mencari, menyaring, dan menyalin data **Mahasiswa & Dosen UPN** secara cepat sebagai pengganti spreadsheet/Excel.
 
-Aplikasi native macOS (SwiftUI + SQLite) yang berjalan **100% offline** untuk menyimpan, mencari, menyaring, dan menyalin data **Mahasiswa & Dosen UPN** secara cepat sebagai pengganti spreadsheet/Excel.
+Tersedia untuk **macOS** dan **Android** dengan skema database yang kompatibel.
 
-## Fitur Utama
+## Navigasi Cepat
 
-- **Menu Bar:** Cari dan langsung salin **Nama** atau **NPM** langsung dari menu bar macOS tanpa perlu membuka, menutup, atau berpindah dari jendela aplikasi yang sedang aktif.
-- **Manajemen Data (CRUD & Bulk):** Tambah, lihat, ubah, dan hapus data Mahasiswa maupun Dosen, termasuk **Edit Massal** dan **Hapus Massal**.
-- **Otomatisasi Data UPN:**
-  - Generate otomatis email mahasiswa (`<NPM>@student.upnjatim.ac.id`) dan angkatan dari NPM.
-  - Normalisasi nomor WhatsApp (`08...` → `628...`).
-  - Mendukung multi-email, catatan pribadi, serta **Kolom Tambahan** yang fleksibel.
-- **Pencarian, Filter, & Pengurutan:** Cari cepat berdasarkan nama, NPM/NIP, prodi, alamat, atau tag; filter berdasarkan peran, prodi, dan angkatan.
-- **Salin Cepat (1-Klik):** Klik langsung nilai atribut (NPM/NIP, email, WhatsApp, dll.) untuk menyalinnya ke clipboard, plus salin ringkasan lengkap.
-- **Import, Export, & Backup:**
-  - Import dari file `.csv` atau `.xlsx` dengan pemetaan kolom.
-  - Import dari teks tempel (*Paste Text* dari Excel/CSV).
-  - Export ke `.xlsx` / `.csv`.
-  - Backup & restore database SQLite lokal.
+- [Platform & Unduhan](#platform--unduhan)
+- [Perbandingan Fitur](#perbandingan-fitur)
+- [Cara Instalasi](#cara-instalasi)
+- [Kompatibilitas Data & Contoh Import](#kompatibilitas-data--contoh-import)
+- [Struktur Repositori](#struktur-repositori)
+- [Build dari Source Code](#build-dari-source-code)
+- [Changelog & Lisensi](#changelog--lisensi)
 
-## Kebutuhan Sistem
+---
 
-- **macOS 14.0 (Sonoma)** atau lebih baru.
+## Platform & Unduhan
 
-## Cara Instalasi (Pengguna)
+| | macOS | Android |
+| :--- | :--- | :--- |
+| **Teknologi** | Native SwiftUI + SQLite | Native Java + SQLite (tanpa pustaka pihak ketiga) |
+| **Kebutuhan Sistem** | macOS 14.0 (Sonoma) atau lebih baru | Android 8.0 atau lebih baru |
+| **File Rilis** | `Database Civitas UPN.dmg` | `CivitasUPN.apk` |
+| **Tag Rilis** | `v...` (mis. `v1.3.0`) | `android-v...` (mis. `android-v1.1.0`) |
+| **Unduh** | [Releases](../../releases) | [Releases](../../releases) |
+| **Panduan Lengkap** | README ini | [android/README.md](android/README.md) |
+| **Changelog** | [CHANGELOG.md](CHANGELOG.md) | [android/CHANGELOG.md](android/CHANGELOG.md) |
+
+---
+
+## Perbandingan Fitur
+
+| Fitur | macOS | Android |
+| :--- | :---: | :---: |
+| 100% offline untuk data civitas | ✅ | ✅ |
+| CRUD data Mahasiswa & Dosen | ✅ | ✅ |
+| Edit massal & hapus massal | ✅ | ✅ |
+| Foto profil & warna avatar berbasis gender | ✅ | ✅ |
+| Auto-generate email UPN (`<NPM>@student.upnjatim.ac.id`) & angkatan | ✅ | ✅ |
+| Normalisasi nomor WhatsApp (`08...` → `628...`) | ✅ | ✅ |
+| Multi-email, alamat, catatan, & kolom tambahan | ✅ | ✅ |
+| Pencarian, filter (peran, prodi, angkatan), & pengurutan | ✅ | ✅ |
+| Salin cepat 1-klik | ✅ | ✅ |
+| Import CSV, Excel (`.xlsx`), & teks tempel | ✅ | ✅ |
+| Export CSV & Excel (`.xlsx`) | ✅ | ✅ |
+| Backup & restore database SQLite (`.db`) | ✅ | ✅ |
+| Pembaruan dari dalam aplikasi (*in-app update*) | ✅ | ✅ |
+| Akses cepat dari luar aplikasi | Menu Bar macOS | Widget layar utama |
+| Cadangan otomatis (7 hari terakhir) & pengingat | — | ✅ |
+| Tema terang & gelap | Ikuti sistem | ✅ (pilih manual) |
+| Statistik data | — | ✅ |
+
+---
+
+## Cara Instalasi
+
+### macOS
 
 1. Buka halaman [**Releases**](../../releases) di repository ini.
 2. Unduh file `Database Civitas UPN.dmg` dari rilis terbaru.
 3. Buka file `.dmg` dan seret **Database Civitas UPN.app** ke folder **Applications**.
 
-## Contoh Data Import
+### Android
 
-Repository ini menyertakan file contoh [dosen_bisnis_digital.csv](dosen_bisnis_digital.csv) yang bisa langsung kamu coba melalui menu **File → Import** di dalam aplikasi.
+1. Buka halaman [**Releases**](../../releases) di repository ini.
+2. Unduh `CivitasUPN.apk` dari rilis bertag `android-v...` terbaru.
+3. Buka file tersebut, lalu izinkan pemasangan dari sumber itu jika diminta.
+4. Untuk penjelasan peringatan Play Protect / developer tidak dikenal, cara pembaruan, widget, dan privasi, lihat [android/README.md](android/README.md).
+
+---
+
+## Kompatibilitas Data & Contoh Import
+
+- **Skema database kompatibel:** File cadangan `.db` dapat dipulihkan di kedua aplikasi (skema Android mengikuti versi macOS 1.3.1).
+  - *Catatan:* Foto profil tidak berpindah antarperangkat karena Android menyimpannya di dalam database, sedangkan macOS menyimpannya sebagai file terpisah.
+- **Contoh data import:** Repository ini menyertakan file [dosen_bisnis_digital.csv](dosen_bisnis_digital.csv) yang dapat langsung dicoba lewat menu **Import** di macOS maupun Android.
+
+---
+
+## Struktur Repositori
+
+```text
+.
+├── Sources/                    # Kode sumber aplikasi macOS (SwiftUI + SQLite)
+├── Tests/                      # Tes aplikasi macOS
+├── Package.swift               # Konfigurasi SwiftPM (macOS)
+├── build_app.sh                # Script build .app macOS
+├── build_dmg.sh                # Script build installer .dmg macOS
+├── android/                    # Aplikasi Android (dokumentasi, kode, tes, & build)
+│   ├── README.md               # Panduan lengkap versi Android
+│   ├── CHANGELOG.md            # Riwayat perubahan versi Android
+│   ├── build.sh                # Script build APK
+│   ├── src/                    # Kode sumber Java
+│   ├── res/                    # Resource UI & aset Android
+│   └── test/                   # Tes aplikasi Android
+├── dosen_bisnis_digital.csv    # Contoh data untuk uji coba import
+├── SRS.md                      # Spesifikasi kebutuhan perangkat lunak
+├── CHANGELOG.md                # Riwayat perubahan versi macOS
+└── LICENSE                     # Lisensi MIT
+```
+
+---
 
 ## Build dari Source Code
+
+### macOS
 
 Pastikan **Swift 5.10+** (atau Xcode) sudah terpasang di macOS, lalu jalankan:
 
@@ -49,10 +120,20 @@ swift run DatabaseUPN
 ./build_dmg.sh
 ```
 
-## Versi Android
+### Android (Ubuntu)
 
-Fitur, cara pemasangan, dan cara build ada di folder [android](android/). APK tersedia di halaman [Releases](../../releases) pada rilis bertag `android-v...`, misalnya `android-v1.1.0`.
+```sh
+sudo apt install default-jdk aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 zip
+cd android
+KEYSTORE_PASS=sandi-anda sh build.sh
+```
 
-## Lisensi
+Hasil build berada di `android/build/CivitasUPN.apk`. Detail pengujian dan penandatanganan APK ada di [android/README.md](android/README.md#build-ubuntu).
 
-Dirilis di bawah [MIT License](LICENSE).
+---
+
+## Changelog & Lisensi
+
+- Changelog macOS: [CHANGELOG.md](CHANGELOG.md)
+- Changelog Android: [android/CHANGELOG.md](android/CHANGELOG.md)
+- Lisensi: [MIT License](LICENSE)
